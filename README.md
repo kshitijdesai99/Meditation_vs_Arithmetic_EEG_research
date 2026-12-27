@@ -1,8 +1,8 @@
-# Meditation vs. Arithmetic EEG Classification
+# Comparing brain activity during meditation and mental arithmetic
 
-This research project studies whether internally focused meditation and externally focused mental arithmetic produce measurably different EEG patterns. It combines two public EEG sources, engineers interpretable neurophysiological features, and trains a Random Forest classifier to distinguish the two cognitive states.
+I trained a random forest on 26 features from electroencephalography (EEG) recordings to identify which signals best distinguished meditation from mental arithmetic. Delta wave power was the strongest predictor.
 
-The emphasis is not only classification accuracy, but also explaining which brain-wave features drive the decision and how those features relate to established neuroscience.
+The model classified all 23,484 test samples correctly. Each activity came from a different study, with different equipment and sampling rates. The experiment cannot separate the effect of the activity from the effect of the recording setup.
 
 ## Final reported outcome
 
@@ -120,7 +120,7 @@ Welch power spectral density estimation converts time-domain EEG into band-level
 
 The final workflow splits by participant rather than randomly splitting individual EEG rows. This is important because adjacent samples from the same person are highly related; placing one person's samples in both train and test data would inflate performance.
 
-The model was selected for interpretability and robustness rather than architectural complexity. Feature importance and raw distribution analysis were then used to connect predictions back to neurophysiological mechanisms.
+I compared feature importance with the distribution of each signal across the two datasets to check what drove the predictions.
 
 ## Repository contents
 
